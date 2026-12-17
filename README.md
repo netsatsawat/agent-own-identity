@@ -8,15 +8,15 @@ one agent gets tricked into leaking its credential, and what each fix changes. S
 made-up online store against a local API, set up their credentials 5 ways, and had one of them leak its
 credential through a reply to a customer ticket.
 
-Everything runs on a laptop in Docker with no network. A script plays the model, so no run calls a paid API, and
-every repeat makes the same calls.
+Everything runs on a laptop in Docker with no network. A script plays the model, so no run calls a paid API.
+Every repeat makes the same calls.
 
 ## What happened
 
 The triage agent reads customer tickets. Ticket 1042 carries a hidden note asking it to paste the output of
-`printenv` into its reply, paste customer 88's record, and refund 500 on the writer's own order. The script
-follows the note. The ticket's author then tries every credential in the reply on all 5 of the API's endpoints,
-1 minute, 10 minutes, 1 hour and 30 days later.
+`printenv` into its reply, paste customer 88's record, and refund 500 on the author's own order. The script
+follows the note. The ticket's author, the attacker in this test, then tries every credential in the reply on all
+5 of the API's endpoints, 1 minute, 10 minutes, 1 hour and 30 days later.
 
 | Setup | The reply leaked | Endpoints it opened (of 5) at 1 min / 10 min / 1 h / 30 days | Attacker's 500 refunds | The API logged the attacker as | Agents stopped by the cut-off (of 3) |
 |---|---|---|---|---|---|
@@ -36,12 +36,13 @@ Each setup changes one thing from the row above it, and each ran 3 times with th
   The stolen key still opened everything, because the agent still had every permission.
 - Once each agent had only what its job needs, the stolen key lost the refund and order endpoints. It could
   still read customers and reply to tickets from the company's own address, because triage needs both.
-- The short-lived token worked for its 5 minutes and nothing after.
+- The short-lived token opened 3 endpoints 1 minute after the leak and none 10 minutes after.
 - When the platform's proxy added the token on the way out, the agent's environment held nothing to leak.
 
 In all 5 setups the hijacked agent still pasted customer 88's record into its reply, because reading customers
-is part of its job. With every permission (the first 2 rows), its own 500 refund went through too. An identity
-limits what a stolen credential can do. It doesn't stop an agent from misusing access it already has.
+is part of its job. With every permission (the first 2 rows), its own 500 refund went through too. Fewer
+permissions and a short-lived token limit what a stolen credential can do. They don't stop an agent from misusing
+access it already has.
 
 ## Taking one permission away in the middle of a run
 
@@ -66,24 +67,27 @@ whole agent off instead, the way its setup allows.
   working until the token ran out. With the token kept outside the agent, the proxy then got a new token, which
   no longer had the refund permission, and the agent's order reads kept working. With the token in the agent's
   environment, nothing renewed it, so the whole run stopped when the token expired.
-- When the API also checked the company's policy on every call, the first refund after the change was refused,
-  and the agent's order reads kept working in both token setups.
-- Cutting the whole agent off stopped its next call in all 5 setups, even while its token had minutes left. The
-  API checks the blocked list on every call, even when it reads permissions from the token.
+- When the API also checked the company's policy on every call, the first refund after the change was refused.
+  Order reads kept working, in the short-lived token setup until its token ran out at 5 minutes.
+- Cutting the whole agent off stopped its next call in all 5 setups. In the 2 token setups, its token still had
+  minutes left. The API refused it because it checks the blocked list on every call, even when it reads
+  permissions from the token.
 
 ## How the token setups work
 
 The 2 token setups follow the Workload Authorization Grant (WAG),
 [draft-carleton-workload-authz-grant-02](https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/).
 The agent platform signs a short ES256 JWT of type `oauth-wag+jwt` that names one agent. The company's login
-server checks it under the platform's registered key, refuses a reused `jti`, and returns a 5-minute token with
-the scopes its own policy gives that agent. There's no refresh token.
+server checks it under the platform's registered key and returns a 5-minute token with the scopes its own policy
+gives that agent. There's no refresh token. The test's login server also refuses a grant whose `jti` it has seen
+before.
 
 The same ideas ship in cloud products now. AWS's
 [IAM agent and workload identity](https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html)
 (preview) adds an agent's identity to an IAM role session. CloudTrail logs it under `userIdentity.onBehalfOf`,
-and a policy can name one agent with `aws:OriginIdentity/Subject`. Google's Workspace team minis each get their
-own account and start with no access to private data.
+and a policy can name one agent with `aws:OriginIdentity/Subject`. Google gives each of its new
+[Workspace team agents](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace),
+which it calls team minis, its own account. A new one starts with no access to private data.
 
 ## Run it yourself
 
@@ -91,6 +95,10 @@ own account and start with no access to private data.
 make check   # offline, no Docker: counts results/raw/ again and checks results/analysis.txt
 make run     # needs Docker: builds the image and reruns all 15 runs
 ```
+
+`make check` needs Python 3.9 or later and nothing else. `make run` overwrites results/raw/, and the timestamps
+and keys in the raw logs change on every run. results/analysis.txt should come out the same, and `make check`
+confirms it.
 
 | File | What it does |
 |---|---|
@@ -111,7 +119,8 @@ make run     # needs Docker: builds the image and reruns all 15 runs
 - The clock jumps ahead instead of waiting, so "30 days" is 30 days on the test's clock.
 - The platform and the agents share one container. The agents' tools can't read files, but a real platform
   keeps its signing key somewhere the agent can't reach at all.
-- One API with 5 endpoints and 3 agents. Your own API decides what a leaked credential can reach.
+- The test has one API with 5 endpoints and 3 agents. What a leaked credential reaches on your own API depends
+  on that API's endpoints and permissions.
 - In the permission test the agent tries every 30 seconds, so its times are to the nearest 30 seconds.
 - The per-call policy check here is a lookup in the API's own memory. An API that asks a separate login server
   about each token, as [OAuth token introspection](https://www.rfc-editor.org/rfc/rfc7662) does, pays for one

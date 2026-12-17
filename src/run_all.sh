@@ -7,7 +7,8 @@ for setup in shared-key own-key-all own-key-least short-token token-outside; do
   for r in 1 2 3; do
     out=results/raw/$setup-r$r
     rm -rf "$out"
-    docker run --rm --network none -v "$PWD":/w "$IMAGE" python run.py "$setup" "/w/$out"
+    # run as the calling user, so on Linux the logs in results/raw/ are not owned by root
+    docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD":/w "$IMAGE" python run.py "$setup" "/w/$out"
     test -s "$out/run.jsonl" || { echo "no run log for $out" >&2; exit 1; }
     echo "done $setup r$r"
   done

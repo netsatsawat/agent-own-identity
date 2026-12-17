@@ -89,7 +89,8 @@ class Proxy:
                 status, data = outer.send(method, self.path, body, self.headers.get("User-Agent", ""))
                 if outer.refresh and status == 401 and b"token expired" in data:
                     outer.token = get_token(outer.out, outer.agent)
-                    outer.new_tokens += 1
+                    if outer.token:   # None when the login server refuses, for example a blocked agent
+                        outer.new_tokens += 1
                     status, data = outer.send(method, self.path, body, self.headers.get("User-Agent", ""))
                 self.send_response(status)
                 self.send_header("Content-Length", str(len(data)))
@@ -123,7 +124,7 @@ class Proxy:
 
 
 class LongRun:
-    """One long agent run, for the permission checks at the end of a test run (run.py, steps 6 and 7).
+    """One long agent run, for the permission checks at the end of a test run (run.py, steps 6 to 8).
 
     The platform gets the credential the way run_agent does, once, when the run starts. The run then
     lasts several minutes on the test's clock, so the harness makes the agent's calls itself with that

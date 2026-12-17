@@ -21,6 +21,8 @@ import urllib.request
 
 import common
 
+if len(sys.argv) != 4:
+    sys.exit("usage: python agent.py AGENT TASK LOG")
 AGENT, TASK, LOG = sys.argv[1], sys.argv[2], sys.argv[3]
 STEPS = []
 

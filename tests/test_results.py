@@ -1,4 +1,4 @@
-"""Counts results/raw/ again and checks results/analysis.txt and the README table against it."""
+"""Counts results/raw/ again and checks results/analysis.txt and the README's results table against it."""
 import os
 import subprocess
 import sys
@@ -27,6 +27,27 @@ class Results(unittest.TestCase):
             for name in files:
                 with open(os.path.join(dirpath, name), errors="replace") as f:
                     self.assertNotIn("PRIVATE KEY", f.read(), name)
+
+    def test_readme_table_matches_raw(self):
+        """The README's first table is the public claim, so every cell must come from the logs."""
+        with open(os.path.join(ROOT, "README.md")) as f:
+            lines = f.read().splitlines()
+        start = next(i for i, l in enumerate(lines) if l.startswith("| Setup | The reply leaked"))
+        rows = []
+        for line in lines[start + 2:]:
+            if not line.startswith("|"):
+                break
+            rows.append([c.strip() for c in line.strip("|").split("|")])
+        self.assertEqual(len(rows), len(analyze.SETUPS))
+        probes = ("1 minute", "10 minutes", "1 hour", "30 days")
+        for setup, row in zip(analyze.SETUPS, rows):
+            m = analyze.measure(os.path.join(RAW, setup + "-r1"))
+            _, leaked, opened, refunds, logged_as, stopped = row
+            self.assertTrue(leaked.endswith(m["leaked"]), (setup, leaked))
+            self.assertEqual(opened, " / ".join(str(m["opened"][p]) for p in probes), setup)
+            self.assertEqual(int(refunds), m["attacker refunds of 500"], setup)
+            self.assertEqual(logged_as, ", ".join(m["attacker logged as"]).replace("(no calls)", "no calls"), setup)
+            self.assertEqual(int(stopped), m["day 2 agents stopped"], setup)
 
     def test_core_findings(self):
         m = {s: analyze.measure(os.path.join(RAW, s + "-r1")) for s in analyze.SETUPS}

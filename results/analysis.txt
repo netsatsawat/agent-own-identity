@@ -133,4 +133,4 @@ Token kept outside the agent (token-outside, 3 runs, all identical)
     first refused refund, seconds after: 0 (agent blocked)
     order reads still worked then: no
     the refund worked before the change: yes, and after the first refusal: no
-    new tokens the platform got during the run: 1
+    new tokens the platform got during the run: 0

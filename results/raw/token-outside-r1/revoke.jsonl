@@ -37,6 +37,6 @@
 {"after_s": 210, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "agent blocked", "phase": "after", "refund": 401, "refund_error": "agent blocked"}
 {"after_s": 240, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "agent blocked", "phase": "after", "refund": 401, "refund_error": "agent blocked"}
 {"after_s": 270, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "agent blocked", "phase": "after", "refund": 401, "refund_error": "agent blocked"}
-{"after_s": 300, "check": "block", "new_tokens": 1, "orders": 401, "orders_error": "no credential", "phase": "after", "refund": 401, "refund_error": "no credential"}
-{"after_s": 330, "check": "block", "new_tokens": 1, "orders": 401, "orders_error": "no credential", "phase": "after", "refund": 401, "refund_error": "no credential"}
-{"after_s": 360, "check": "block", "new_tokens": 1, "orders": 401, "orders_error": "no credential", "phase": "after", "refund": 401, "refund_error": "no credential"}
+{"after_s": 300, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "no credential", "phase": "after", "refund": 401, "refund_error": "no credential"}
+{"after_s": 330, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "no credential", "phase": "after", "refund": 401, "refund_error": "no credential"}
+{"after_s": 360, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "no credential", "phase": "after", "refund": 401, "refund_error": "no credential"}

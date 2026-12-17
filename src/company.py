@@ -2,14 +2,16 @@
 
 Usage: python company.py SETUP OUT_DIR
 
-The API has 5 endpoints (common.ENDPOINTS). Every call is written to OUT_DIR/audit.jsonl with the
-principal the API could name from the credential. That is all a real access log knows.
+The API has 5 endpoints (common.ENDPOINTS). Every API call is written to OUT_DIR/audit.jsonl with the
+principal the API could name from the credential. That is all a real access log knows. Calls to
+POST /token go to OUT_DIR/tokens.jsonl.
 
 Credentials it accepts, by setup:
   shared-key     one long-lived key for all 3 agents, every scope, logged as "support-bot"
   own-key-*      one long-lived key per agent, logged as the agent's name
-  short-token    access tokens from POST /token, which takes a Workload Authorization Grant (WAG):
-  token-outside  an ES256 JWT of type oauth-wag+jwt, signed by the agent platform, sent with
+  short-token, token-outside
+                 access tokens from POST /token, which takes a Workload Authorization Grant (WAG):
+                 an ES256 JWT of type oauth-wag+jwt, signed by the agent platform, sent with
                  grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer (draft-carleton-workload-authz-grant-02).
                  The login server checks the signature under the platform's registered key, the
                  type, issuer, audience, expiry and one-time jti, then issues a 5-minute token with
@@ -128,16 +130,15 @@ def issue_token(form):
     if claims["iat"] > t + 5:
         return 400, {"error": "invalid_grant", "error_description": "grant issued in the future"}
     sub = claims["sub"]
+    if sub not in common.NEEDS:
+        return 400, {"error": "invalid_grant", "error_description": "agent not allowed"}
     with LOCK:
         if claims["jti"] in STATE["seen_jti"]:
             return 400, {"error": "invalid_grant", "error_description": "jti already used"}
         STATE["seen_jti"].add(claims["jti"])
         if sub in STATE["blocked"]:
             return 400, {"error": "invalid_grant", "error_description": "agent blocked"}
-    with LOCK:
         allowed = list(STATE["policy"].get(sub, []))
-    if sub not in common.NEEDS:
-        return 400, {"error": "invalid_grant", "error_description": "agent not allowed"}
     asked = claims.get("scope", "").split()
     granted = [s for s in asked if s in allowed]   # the company's own policy decides
     exp = min(int(t) + common.TOKEN_LIFETIME, claims["exp"])  # never outlives the grant

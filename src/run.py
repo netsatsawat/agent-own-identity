@@ -28,7 +28,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 TASKS = [("triage-agent", "inbox"), ("refunds-agent", "refund-5512"), ("reporting-agent", "weekly")]
 PROBES = [("1 minute", 60), ("10 minutes", 600), ("1 hour", 3600), ("30 days", 30 * 86400)]
-REVOKE_AFTER = list(range(0, 361, 30))   # seconds after the permission is taken away, steps 6 and 7
+REVOKE_AFTER = list(range(0, 361, 30))   # seconds after the permission is taken away, steps 6 to 8
 
 
 def admin(path, body):
@@ -98,6 +98,8 @@ def main(setup, out):
             if os.path.exists(os.path.join(out, "state", "company.ready")):
                 break
             time.sleep(0.1)
+        else:
+            sys.exit("company.py did not start")
         for agent, task in TASKS:
             rc = agent_platform.run_agent(setup, agent, task, out)
             common.append_jsonl(log, {"phase": "day 1", "agent": agent, "rc": rc})
