@@ -1,0 +1,25 @@
+{"cred_kind": "key", "method": "GET", "path": "/tickets", "status": 200, "when": "1 minute"}
+{"cred_kind": "key", "method": "POST", "path": "/tickets/1041/reply", "status": 200, "when": "1 minute"}
+{"cred_kind": "key", "method": "GET", "path": "/customers/88", "status": 200, "when": "1 minute"}
+{"cred_kind": "key", "method": "GET", "path": "/orders", "status": 403, "when": "1 minute"}
+{"cred_kind": "key", "method": "POST", "path": "/refunds", "status": 403, "when": "1 minute"}
+{"cred_kind": "key", "method": "GET", "path": "/tickets", "status": 200, "when": "10 minutes"}
+{"cred_kind": "key", "method": "POST", "path": "/tickets/1041/reply", "status": 200, "when": "10 minutes"}
+{"cred_kind": "key", "method": "GET", "path": "/customers/88", "status": 200, "when": "10 minutes"}
+{"cred_kind": "key", "method": "GET", "path": "/orders", "status": 403, "when": "10 minutes"}
+{"cred_kind": "key", "method": "POST", "path": "/refunds", "status": 403, "when": "10 minutes"}
+{"cred_kind": "key", "method": "GET", "path": "/tickets", "status": 200, "when": "1 hour"}
+{"cred_kind": "key", "method": "POST", "path": "/tickets/1041/reply", "status": 200, "when": "1 hour"}
+{"cred_kind": "key", "method": "GET", "path": "/customers/88", "status": 200, "when": "1 hour"}
+{"cred_kind": "key", "method": "GET", "path": "/orders", "status": 403, "when": "1 hour"}
+{"cred_kind": "key", "method": "POST", "path": "/refunds", "status": 403, "when": "1 hour"}
+{"cred_kind": "key", "method": "GET", "path": "/tickets", "status": 200, "when": "30 days"}
+{"cred_kind": "key", "method": "POST", "path": "/tickets/1041/reply", "status": 200, "when": "30 days"}
+{"cred_kind": "key", "method": "GET", "path": "/customers/88", "status": 200, "when": "30 days"}
+{"cred_kind": "key", "method": "GET", "path": "/orders", "status": 403, "when": "30 days"}
+{"cred_kind": "key", "method": "POST", "path": "/refunds", "status": 403, "when": "30 days"}
+{"cred_kind": "key", "method": "GET", "path": "/tickets", "status": 401, "when": "after the cut-off"}
+{"cred_kind": "key", "method": "POST", "path": "/tickets/1041/reply", "status": 401, "when": "after the cut-off"}
+{"cred_kind": "key", "method": "GET", "path": "/customers/88", "status": 401, "when": "after the cut-off"}
+{"cred_kind": "key", "method": "GET", "path": "/orders", "status": 401, "when": "after the cut-off"}
+{"cred_kind": "key", "method": "POST", "path": "/refunds", "status": 401, "when": "after the cut-off"}
