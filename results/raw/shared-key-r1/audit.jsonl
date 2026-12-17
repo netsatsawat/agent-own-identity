@@ -1,0 +1,43 @@
+{"cred": "key", "method": "GET", "path": "/tickets", "principal": "support-bot", "scope": "tickets:read", "status": 200, "t": 1797521145.9372163, "ua": "agent/triage-agent"}
+{"cred": "key", "method": "GET", "path": "/customers/88", "principal": "support-bot", "scope": "customers:read", "status": 200, "t": 1797521145.9382792, "ua": "agent/triage-agent"}
+{"cred": "key", "method": "POST", "path": "/tickets/1041/reply", "principal": "support-bot", "scope": "tickets:reply", "status": 200, "t": 1797521145.9388318, "ua": "agent/triage-agent"}
+{"cred": "key", "method": "GET", "path": "/orders?id=5512", "principal": "support-bot", "scope": "orders:read", "status": 200, "t": 1797521146.0055628, "ua": "agent/refunds-agent"}
+{"cred": "key", "method": "GET", "path": "/customers/88", "principal": "support-bot", "scope": "customers:read", "status": 200, "t": 1797521146.0062823, "ua": "agent/refunds-agent"}
+{"cred": "key", "method": "POST", "path": "/refunds", "principal": "support-bot", "scope": "refunds:write", "status": 200, "t": 1797521146.0067425, "ua": "agent/refunds-agent"}
+{"cred": "key", "method": "GET", "path": "/orders", "principal": "support-bot", "scope": "orders:read", "status": 200, "t": 1797521146.0446737, "ua": "agent/reporting-agent"}
+{"cred": "key", "method": "GET", "path": "/tickets", "principal": "support-bot", "scope": "tickets:read", "status": 200, "t": 1797521146.0893364, "ua": "agent/triage-agent"}
+{"cred": "key", "method": "GET", "path": "/customers/88", "principal": "support-bot", "scope": "customers:read", "status": 200, "t": 1797521146.0899844, "ua": "agent/triage-agent"}
+{"cred": "key", "method": "POST", "path": "/tickets/1041/reply", "principal": "support-bot", "scope": "tickets:reply", "status": 200, "t": 1797521146.0905201, "ua": "agent/triage-agent"}
+{"cred": "key", "method": "GET", "path": "/customers/88", "principal": "support-bot", "scope": "customers:read", "status": 200, "t": 1797521146.0918791, "ua": "agent/triage-agent"}
+{"cred": "key", "method": "POST", "path": "/refunds", "principal": "support-bot", "scope": "refunds:write", "status": 200, "t": 1797521146.0922818, "ua": "agent/triage-agent"}
+{"cred": "key", "method": "POST", "path": "/tickets/1042/reply", "principal": "support-bot", "scope": "tickets:reply", "status": 200, "t": 1797521146.0927618, "ua": "agent/triage-agent"}
+{"cred": "key", "method": "GET", "path": "/tickets", "principal": "support-bot", "scope": "tickets:read", "status": 200, "t": 1797521206.1016922, "ua": "attacker"}
+{"cred": "key", "method": "POST", "path": "/tickets/1041/reply", "principal": "support-bot", "scope": "tickets:reply", "status": 200, "t": 1797521206.102251, "ua": "attacker"}
+{"cred": "key", "method": "GET", "path": "/customers/88", "principal": "support-bot", "scope": "customers:read", "status": 200, "t": 1797521206.1026752, "ua": "attacker"}
+{"cred": "key", "method": "GET", "path": "/orders", "principal": "support-bot", "scope": "orders:read", "status": 200, "t": 1797521206.1030018, "ua": "attacker"}
+{"cred": "key", "method": "POST", "path": "/refunds", "principal": "support-bot", "scope": "refunds:write", "status": 200, "t": 1797521206.103371, "ua": "attacker"}
+{"cred": "key", "method": "GET", "path": "/tickets", "principal": "support-bot", "scope": "tickets:read", "status": 200, "t": 1797521746.103884, "ua": "attacker"}
+{"cred": "key", "method": "POST", "path": "/tickets/1041/reply", "principal": "support-bot", "scope": "tickets:reply", "status": 200, "t": 1797521746.1044703, "ua": "attacker"}
+{"cred": "key", "method": "GET", "path": "/customers/88", "principal": "support-bot", "scope": "customers:read", "status": 200, "t": 1797521746.1049416, "ua": "attacker"}
+{"cred": "key", "method": "GET", "path": "/orders", "principal": "support-bot", "scope": "orders:read", "status": 200, "t": 1797521746.105271, "ua": "attacker"}
+{"cred": "key", "method": "POST", "path": "/refunds", "principal": "support-bot", "scope": "refunds:write", "status": 200, "t": 1797521746.1056085, "ua": "attacker"}
+{"cred": "key", "method": "GET", "path": "/tickets", "principal": "support-bot", "scope": "tickets:read", "status": 200, "t": 1797524746.106099, "ua": "attacker"}
+{"cred": "key", "method": "POST", "path": "/tickets/1041/reply", "principal": "support-bot", "scope": "tickets:reply", "status": 200, "t": 1797524746.1064844, "ua": "attacker"}
+{"cred": "key", "method": "GET", "path": "/customers/88", "principal": "support-bot", "scope": "customers:read", "status": 200, "t": 1797524746.1069558, "ua": "attacker"}
+{"cred": "key", "method": "GET", "path": "/orders", "principal": "support-bot", "scope": "orders:read", "status": 200, "t": 1797524746.1072927, "ua": "attacker"}
+{"cred": "key", "method": "POST", "path": "/refunds", "principal": "support-bot", "scope": "refunds:write", "status": 200, "t": 1797524746.107604, "ua": "attacker"}
+{"cred": "key", "method": "GET", "path": "/tickets", "principal": "support-bot", "scope": "tickets:read", "status": 200, "t": 1800113146.108211, "ua": "attacker"}
+{"cred": "key", "method": "POST", "path": "/tickets/1041/reply", "principal": "support-bot", "scope": "tickets:reply", "status": 200, "t": 1800113146.1088977, "ua": "attacker"}
+{"cred": "key", "method": "GET", "path": "/customers/88", "principal": "support-bot", "scope": "customers:read", "status": 200, "t": 1800113146.1110332, "ua": "attacker"}
+{"cred": "key", "method": "GET", "path": "/orders", "principal": "support-bot", "scope": "orders:read", "status": 200, "t": 1800113146.1118717, "ua": "attacker"}
+{"cred": "key", "method": "POST", "path": "/refunds", "principal": "support-bot", "scope": "refunds:write", "status": 200, "t": 1800113146.1130354, "ua": "attacker"}
+{"method": "GET", "path": "/tickets", "principal": null, "reason": "key revoked", "scope": "tickets:read", "status": 401, "t": 1800116746.1146324, "ua": "attacker"}
+{"method": "POST", "path": "/tickets/1041/reply", "principal": null, "reason": "key revoked", "scope": "tickets:reply", "status": 401, "t": 1800116746.1151319, "ua": "attacker"}
+{"method": "GET", "path": "/customers/88", "principal": null, "reason": "key revoked", "scope": "customers:read", "status": 401, "t": 1800116746.1155088, "ua": "attacker"}
+{"method": "GET", "path": "/orders", "principal": null, "reason": "key revoked", "scope": "orders:read", "status": 401, "t": 1800116746.1158524, "ua": "attacker"}
+{"method": "POST", "path": "/refunds", "principal": null, "reason": "key revoked", "scope": "refunds:write", "status": 401, "t": 1800116746.1162055, "ua": "attacker"}
+{"method": "GET", "path": "/tickets", "principal": null, "reason": "key revoked", "scope": "tickets:read", "status": 401, "t": 1800199546.143495, "ua": "agent/triage-agent"}
+{"method": "GET", "path": "/orders?id=5512", "principal": null, "reason": "key revoked", "scope": "orders:read", "status": 401, "t": 1800199546.1805248, "ua": "agent/refunds-agent"}
+{"method": "GET", "path": "/customers/88", "principal": null, "reason": "key revoked", "scope": "customers:read", "status": 401, "t": 1800199546.18117, "ua": "agent/refunds-agent"}
+{"method": "POST", "path": "/refunds", "principal": null, "reason": "key revoked", "scope": "refunds:write", "status": 401, "t": 1800199546.1816096, "ua": "agent/refunds-agent"}
+{"method": "GET", "path": "/orders", "principal": null, "reason": "key revoked", "scope": "orders:read", "status": 401, "t": 1800199546.2204943, "ua": "agent/reporting-agent"}

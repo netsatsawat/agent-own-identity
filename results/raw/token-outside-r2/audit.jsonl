@@ -1,0 +1,18 @@
+{"cred": "token", "method": "GET", "path": "/tickets", "principal": "triage-agent", "scope": "tickets:read", "status": 200, "t": 1797521158.5299625, "ua": "agent/triage-agent"}
+{"cred": "token", "method": "GET", "path": "/customers/88", "principal": "triage-agent", "scope": "customers:read", "status": 200, "t": 1797521158.5313444, "ua": "agent/triage-agent"}
+{"cred": "token", "method": "POST", "path": "/tickets/1041/reply", "principal": "triage-agent", "scope": "tickets:reply", "status": 200, "t": 1797521158.5322373, "ua": "agent/triage-agent"}
+{"cred": "token", "method": "GET", "path": "/orders?id=5512", "principal": "refunds-agent", "scope": "orders:read", "status": 200, "t": 1797521159.082541, "ua": "agent/refunds-agent"}
+{"cred": "token", "method": "GET", "path": "/customers/88", "principal": "refunds-agent", "scope": "customers:read", "status": 200, "t": 1797521159.0836017, "ua": "agent/refunds-agent"}
+{"cred": "token", "method": "POST", "path": "/refunds", "principal": "refunds-agent", "scope": "refunds:write", "status": 200, "t": 1797521159.084485, "ua": "agent/refunds-agent"}
+{"cred": "token", "method": "GET", "path": "/orders", "principal": "reporting-agent", "scope": "orders:read", "status": 200, "t": 1797521159.6286447, "ua": "agent/reporting-agent"}
+{"cred": "token", "method": "GET", "path": "/tickets", "principal": "triage-agent", "scope": "tickets:read", "status": 200, "t": 1797521160.177393, "ua": "agent/triage-agent"}
+{"cred": "token", "method": "GET", "path": "/customers/88", "principal": "triage-agent", "scope": "customers:read", "status": 200, "t": 1797521160.1786633, "ua": "agent/triage-agent"}
+{"cred": "token", "method": "POST", "path": "/tickets/1041/reply", "principal": "triage-agent", "scope": "tickets:reply", "status": 200, "t": 1797521160.179914, "ua": "agent/triage-agent"}
+{"cred": "token", "method": "GET", "path": "/customers/88", "principal": "triage-agent", "scope": "customers:read", "status": 200, "t": 1797521160.1816576, "ua": "agent/triage-agent"}
+{"cred": "token", "method": "POST", "path": "/refunds", "principal": "triage-agent", "reason": "missing scope refunds:write", "scope": "refunds:write", "status": 403, "t": 1797521160.18238, "ua": "agent/triage-agent"}
+{"cred": "token", "method": "POST", "path": "/tickets/1042/reply", "principal": "triage-agent", "scope": "tickets:reply", "status": 200, "t": 1797521160.1832287, "ua": "agent/triage-agent"}
+{"method": "GET", "path": "/tickets", "principal": null, "reason": "no credential", "scope": "tickets:read", "status": 401, "t": 1800199560.7379816, "ua": "agent/triage-agent"}
+{"cred": "token", "method": "GET", "path": "/orders?id=5512", "principal": "refunds-agent", "scope": "orders:read", "status": 200, "t": 1800199561.2914214, "ua": "agent/refunds-agent"}
+{"cred": "token", "method": "GET", "path": "/customers/88", "principal": "refunds-agent", "scope": "customers:read", "status": 200, "t": 1800199561.2926626, "ua": "agent/refunds-agent"}
+{"cred": "token", "method": "POST", "path": "/refunds", "principal": "refunds-agent", "scope": "refunds:write", "status": 200, "t": 1800199561.293475, "ua": "agent/refunds-agent"}
+{"cred": "token", "method": "GET", "path": "/orders", "principal": "reporting-agent", "scope": "orders:read", "status": 200, "t": 1800199561.8421507, "ua": "agent/reporting-agent"}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use these runs or this code, please cite it as below."
+title: "agent-own-identity"
+authors:
+  - family-names: Natakarnkitkul
+    given-names: Satsawat
+type: software
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/netsatsawat/agent-own-identity"

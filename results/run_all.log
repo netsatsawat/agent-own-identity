@@ -1,0 +1,15 @@
+done shared-key r1
+done shared-key r2
+done shared-key r3
+done own-key-all r1
+done own-key-all r2
+done own-key-all r3
+done own-key-least r1
+done own-key-least r2
+done own-key-least r3
+done short-token r1
+done short-token r2
+done short-token r3
+done token-outside r1
+done token-outside r2
+done token-outside r3
