@@ -43,6 +43,32 @@ In all 5 setups the hijacked agent still pasted customer 88's record into its re
 is part of its job. With every permission (the first 2 rows), its own 500 refund went through too. An identity
 limits what a stolen credential can do. It doesn't stop an agent from misusing access it already has.
 
+## Taking one permission away in the middle of a run
+
+Blocking an agent stopped it on its next call in every setup. Sometimes an owner wants to take away just one
+permission, say refunds, and leave the rest of the agent's work running. To test that, the refunds agent starts
+a run and issues a refund. The company then takes the refund permission away from that one agent, and the agent
+keeps trying a refund and an order read every 30 seconds for 6 minutes on the test's clock. Each setup runs this
+twice: once with the API reading a token's permissions from the token, and once with the API checking the
+company's current policy on every call.
+
+| Setup | First refused refund, permissions read from the token | First refused refund, policy checked on every call |
+|---|---|---|
+| One shared key | the first try after the change | the first try after the change |
+| Own key, same permissions | the first try after the change | the first try after the change |
+| Own key, only what its job needs | the first try after the change | the first try after the change |
+| Short-lived token per run | 5 minutes in, when the token expired | the first try after the change |
+| Token kept outside the agent | 5 minutes in, when the proxy got a new token | the first try after the change |
+
+- The API reads a key's permissions from the company's record of that key on every call, so the change applied
+  at once. With one shared key, the company can only change that key's record, which all 3 agents use.
+- A token carries the permissions it was issued with. When the API read them from the token, the refund kept
+  working until the token ran out. With the token kept outside the agent, the proxy then got a new token, which
+  no longer had the refund permission, and the agent's order reads kept working. With the token in the agent's
+  environment, nothing renewed it, so the whole run stopped when the token expired.
+- When the API also checked the company's policy on every call, the first refund after the change was refused,
+  and the agent's order reads kept working in both token setups.
+
 ## How the token setups work
 
 The 2 token setups follow the Workload Authorization Grant (WAG),
@@ -70,7 +96,7 @@ make run     # needs Docker: builds the image and reruns all 15 runs
 | [src/agent_platform.py](src/agent_platform.py) | starts each agent with the credential its setup allows, signs the WAG |
 | [src/agent.py](src/agent.py) | the 3 agents, with a script in place of the model |
 | [src/attacker.py](src/attacker.py) | the ticket's author, who tries every credential in the reply |
-| [src/run.py](src/run.py) | one full run: day 1, the hidden note, the attacks, the cut-off, day 2 |
+| [src/run.py](src/run.py) | one full run: day 1, the hidden note, the attacks, the cut-off, day 2, one permission taken away |
 | [src/analyze.py](src/analyze.py) | counts the logs in results/raw/ and prints results/analysis.txt |
 
 ## Limits
@@ -84,6 +110,10 @@ make run     # needs Docker: builds the image and reruns all 15 runs
 - The platform and the agents share one container. The agents' tools can't read files, but a real platform
   keeps its signing key somewhere the agent can't reach at all.
 - One API with 5 endpoints and 3 agents. Your own API decides what a leaked credential can reach.
+- In the permission test the agent tries every 30 seconds, so its times are to the nearest 30 seconds.
+- The per-call policy check here is a lookup in the API's own memory. An API that asks a separate login server
+  about each token, as [OAuth token introspection](https://www.rfc-editor.org/rfc/rfc7662) does, pays for one
+  more request on every call.
 
 The names, emails, phone numbers, addresses and keys in this repo are made up.
 

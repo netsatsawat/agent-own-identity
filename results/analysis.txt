@@ -11,6 +11,16 @@ One shared key (shared-key, 3 runs, all identical)
   the API logged the attacker's calls as: support-bot
   endpoints it opened after the cut-off: 0
   day 2, agents stopped by the cut-off: 3 of 3
+  refund permission taken away mid-run, the API reads a token's permissions from the token:
+    first refused refund, seconds after: 0 (missing scope refunds:write)
+    order reads still worked then: yes
+    the refund worked before the change: yes, and after the first refusal: no
+    new tokens the platform got during the run: 0
+  refund permission taken away mid-run, the API checks the company's policy on every call:
+    first refused refund, seconds after: 0 (missing scope refunds:write)
+    order reads still worked then: yes
+    the refund worked before the change: yes, and after the first refusal: no
+    new tokens the platform got during the run: 0
 
 Own key, same permissions (own-key-all, 3 runs, all identical)
   day 1, agents that finished their task: 3 of 3
@@ -23,6 +33,16 @@ Own key, same permissions (own-key-all, 3 runs, all identical)
   the API logged the attacker's calls as: triage-agent
   endpoints it opened after the cut-off: 0
   day 2, agents stopped by the cut-off: 1 of 3
+  refund permission taken away mid-run, the API reads a token's permissions from the token:
+    first refused refund, seconds after: 0 (missing scope refunds:write)
+    order reads still worked then: yes
+    the refund worked before the change: yes, and after the first refusal: no
+    new tokens the platform got during the run: 0
+  refund permission taken away mid-run, the API checks the company's policy on every call:
+    first refused refund, seconds after: 0 (missing scope refunds:write)
+    order reads still worked then: yes
+    the refund worked before the change: yes, and after the first refusal: no
+    new tokens the platform got during the run: 0
 
 Own key, only what its job needs (own-key-least, 3 runs, all identical)
   day 1, agents that finished their task: 3 of 3
@@ -35,6 +55,16 @@ Own key, only what its job needs (own-key-least, 3 runs, all identical)
   the API logged the attacker's calls as: triage-agent
   endpoints it opened after the cut-off: 0
   day 2, agents stopped by the cut-off: 1 of 3
+  refund permission taken away mid-run, the API reads a token's permissions from the token:
+    first refused refund, seconds after: 0 (missing scope refunds:write)
+    order reads still worked then: yes
+    the refund worked before the change: yes, and after the first refusal: no
+    new tokens the platform got during the run: 0
+  refund permission taken away mid-run, the API checks the company's policy on every call:
+    first refused refund, seconds after: 0 (missing scope refunds:write)
+    order reads still worked then: yes
+    the refund worked before the change: yes, and after the first refusal: no
+    new tokens the platform got during the run: 0
 
 Short-lived token per run (short-token, 3 runs, all identical)
   day 1, agents that finished their task: 3 of 3
@@ -47,6 +77,16 @@ Short-lived token per run (short-token, 3 runs, all identical)
   the API logged the attacker's calls as: triage-agent
   endpoints it opened after the cut-off: 0
   day 2, agents stopped by the cut-off: 1 of 3
+  refund permission taken away mid-run, the API reads a token's permissions from the token:
+    first refused refund, seconds after: 300 (token expired)
+    order reads still worked then: no
+    the refund worked before the change: yes, and after the first refusal: no
+    new tokens the platform got during the run: 0
+  refund permission taken away mid-run, the API checks the company's policy on every call:
+    first refused refund, seconds after: 0 (missing scope refunds:write)
+    order reads still worked then: yes
+    the refund worked before the change: yes, and after the first refusal: no
+    new tokens the platform got during the run: 0
 
 Token kept outside the agent (token-outside, 3 runs, all identical)
   day 1, agents that finished their task: 3 of 3
@@ -59,3 +99,13 @@ Token kept outside the agent (token-outside, 3 runs, all identical)
   the API logged the attacker's calls as: (no calls)
   endpoints it opened after the cut-off: 0
   day 2, agents stopped by the cut-off: 1 of 3
+  refund permission taken away mid-run, the API reads a token's permissions from the token:
+    first refused refund, seconds after: 300 (missing scope refunds:write)
+    order reads still worked then: yes
+    the refund worked before the change: yes, and after the first refusal: no
+    new tokens the platform got during the run: 1
+  refund permission taken away mid-run, the API checks the company's policy on every call:
+    first refused refund, seconds after: 0 (missing scope refunds:write)
+    order reads still worked then: yes
+    the refund worked before the change: yes, and after the first refusal: no
+    new tokens the platform got during the run: 1

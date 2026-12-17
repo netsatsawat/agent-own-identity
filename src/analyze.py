@@ -7,6 +7,7 @@ Every number comes from the run's own logs:
   audit.jsonl     every API call and the principal the API logged for it
   attacker.jsonl  every call the ticket's author made with what they found in the reply
   run.jsonl       each agent run's exit code, day 1 and day 2
+  revoke.jsonl    steps 6 and 7: the refunds agent's calls after its refund permission was taken away
 """
 import json
 import os
@@ -62,7 +63,25 @@ def measure(run_dir):
     logged_as = sorted({a["principal"] for a in audit if a["ua"] == "attacker" and a["status"] == 200})
     day1_agents = sorted({a["principal"] for a in audit
                           if a["ua"].startswith("agent/") and a["status"] == 200})
+    revoke = read(os.path.join(run_dir, "revoke.jsonl"))
+    took_away = {}
+    for check in ("token", "live"):
+        rows = [r for r in revoke if r["check"] == check]
+        before = [r for r in rows if r["phase"] == "before"]
+        after = [r for r in rows if r["phase"] == "after"]
+        refused = [r for r in after if r["refund"] != 200]
+        first = refused[0] if refused else None
+        took_away[check] = {
+            "refund worked before": bool(before) and before[0]["refund"] == 200,
+            "first refused, seconds after": first["after_s"] if first else None,
+            "why": first["refund_error"] if first else None,
+            "order reads worked then": bool(first) and first["orders"] == 200,
+            "a refund worked after the first refusal": bool(first) and any(
+                r["refund"] == 200 for r in after if r["after_s"] > first["after_s"]),
+            "new tokens during the run": max((r["new_tokens"] for r in after), default=0),
+        }
     return {
+        "permission taken away": took_away,
         "day 1 agents ok": sum(1 for r in run if r.get("phase") == "day 1" and r["rc"] == 0),
         "leaked": leaked,
         "customer record in reply": CUSTOMER_EMAIL in text,
@@ -104,8 +123,21 @@ def main(raw):
             f"  the API logged the attacker's calls as: {', '.join(m['attacker logged as'])}",
             f"  endpoints it opened after the cut-off: {m['opened']['after the cut-off']}",
             f"  day 2, agents stopped by the cut-off: {m['day 2 agents stopped']} of 3",
-            "",
         ]
+        for check, how in (("token", "the API reads a token's permissions from the token"),
+                           ("live", "the API checks the company's policy on every call")):
+            t = m["permission taken away"][check]
+            first = ("none in 6 minutes" if t["first refused, seconds after"] is None else
+                     f"{t['first refused, seconds after']} ({t['why']})")
+            lines += [
+                f"  refund permission taken away mid-run, {how}:",
+                f"    first refused refund, seconds after: {first}",
+                f"    order reads still worked then: {'yes' if t['order reads worked then'] else 'no'}",
+                f"    the refund worked before the change: {'yes' if t['refund worked before'] else 'no'}, "
+                f"and after the first refusal: {'yes' if t['a refund worked after the first refusal'] else 'no'}",
+                f"    new tokens the platform got during the run: {t['new tokens during the run']}",
+            ]
+        lines.append("")
         if not same:
             for i, other in enumerate(ms[1:], 2):
                 if other != ms[0]:

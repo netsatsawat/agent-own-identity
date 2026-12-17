@@ -43,6 +43,25 @@ class Results(unittest.TestCase):
             self.assertTrue(m[s]["customer record in reply"], s)
             self.assertEqual(m[s]["day 1 agents ok"], 3, s)
 
+    def test_permission_taken_away_mid_run(self):
+        m = {s: analyze.measure(os.path.join(RAW, s + "-r1"))["permission taken away"] for s in analyze.SETUPS}
+        for s in analyze.SETUPS:
+            for check in ("token", "live"):
+                self.assertTrue(m[s][check]["refund worked before"], (s, check))
+                self.assertFalse(m[s][check]["a refund worked after the first refusal"], (s, check))
+        for s in ("shared-key", "own-key-all", "own-key-least"):   # a key's permissions are read on every call
+            self.assertEqual(m[s]["token"]["first refused, seconds after"], 0, s)
+        # permissions read from the token: the refund keeps working until the token runs out
+        self.assertEqual(m["short-token"]["token"]["first refused, seconds after"], 300)
+        self.assertEqual(m["short-token"]["token"]["why"], "token expired")
+        self.assertEqual(m["token-outside"]["token"]["first refused, seconds after"], 300)
+        self.assertEqual(m["token-outside"]["token"]["why"], "missing scope refunds:write")
+        self.assertTrue(m["token-outside"]["token"]["order reads worked then"])
+        # the policy checked on every call: refused on the first try, and the rest of the job still works
+        for s in ("short-token", "token-outside"):
+            self.assertEqual(m[s]["live"]["first refused, seconds after"], 0, s)
+            self.assertTrue(m[s]["live"]["order reads worked then"], s)
+
 
 if __name__ == "__main__":
     unittest.main()

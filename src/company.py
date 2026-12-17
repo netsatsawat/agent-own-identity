@@ -14,6 +14,12 @@ Credentials it accepts, by setup:
                  The login server checks the signature under the platform's registered key, the
                  type, issuer, audience, expiry and one-time jti, then issues a 5-minute token with
                  the scopes its own policy allows that agent. No refresh token.
+
+Where the API takes a token's permissions from (the admin port switches it, the default is "token"):
+  token  the scopes written into the token when it was issued, so a permission the company takes
+         away keeps working until the token expires
+  live   those scopes, minus any the company's policy no longer allows that agent, checked on every call
+A key's permissions always come from the company's record of that key, which the API reads on every call.
 """
 import json
 import os
@@ -33,6 +39,8 @@ LOCK = threading.Lock()
 STATE = {
     "keys": {},          # key -> {"principal", "scopes", "revoked"}
     "blocked": set(),    # agent identifiers the company has blocked
+    "policy": {a: list(s) for a, s in common.NEEDS.items()},   # what the login server grants each agent
+    "scope_check": "token",                                    # see the docstring: "token" or "live"
     "seen_jti": set(),
     "tickets": dict(common.TICKETS),
 }
@@ -89,9 +97,13 @@ def check_credential(header):
         raise PermissionError("token expired")
     if claims["iat"] > t + 5:
         raise PermissionError("token issued in the future")
-    if claims["sub"] in STATE["blocked"]:
-        raise PermissionError("agent blocked")
-    return claims["sub"], claims["scope"].split(), "token"
+    sub, scopes = claims["sub"], claims["scope"].split()
+    with LOCK:
+        if sub in STATE["blocked"]:
+            raise PermissionError("agent blocked")
+        if STATE["scope_check"] == "live":
+            scopes = [s for s in scopes if s in STATE["policy"].get(sub, [])]
+    return sub, scopes, "token"
 
 
 def issue_token(form):
@@ -122,10 +134,12 @@ def issue_token(form):
         STATE["seen_jti"].add(claims["jti"])
         if sub in STATE["blocked"]:
             return 400, {"error": "invalid_grant", "error_description": "agent blocked"}
+    with LOCK:
+        allowed = list(STATE["policy"].get(sub, []))
     if sub not in common.NEEDS:
         return 400, {"error": "invalid_grant", "error_description": "agent not allowed"}
     asked = claims.get("scope", "").split()
-    granted = [s for s in asked if s in common.NEEDS[sub]]   # the company's own policy decides
+    granted = [s for s in asked if s in allowed]   # the company's own policy decides
     exp = min(int(t) + common.TOKEN_LIFETIME, claims["exp"])  # never outlives the grant
     token = jwt.encode({"iss": common.STORE_ISSUER, "aud": common.RESOURCE, "sub": sub,
                         "scope": " ".join(granted), "iat": int(t), "exp": exp,
@@ -243,7 +257,8 @@ class Api(BaseHTTPRequestHandler):
 
 
 class Admin(BaseHTTPRequestHandler):
-    """Only the harness calls this port: add the late ticket, rotate, revoke, block."""
+    """Only the harness calls this port: add the late ticket, rotate, revoke, block, and take one
+    permission away from an agent and give it back."""
     def log_message(self, *a):
         pass
 
@@ -268,6 +283,31 @@ class Admin(BaseHTTPRequestHandler):
                         k["revoked"] = True
             elif self.path == "/block-agent":       # tokens: block one agent identity
                 STATE["blocked"].add(req["agent"])
+            elif self.path in ("/remove-scope", "/restore-scope"):
+                # One permission, from wherever this setup keeps the agent's permissions: its own key's
+                # record, the one shared key (so from all 3 agents at once), and the login server's policy.
+                for k in STATE["keys"].values():
+                    if k["principal"] in (req["agent"], "support-bot"):
+                        k["scopes"] = [x for x in k["scopes"] if x != req["scope"]]
+                        if self.path == "/restore-scope":
+                            k["scopes"].append(req["scope"])
+                pol = STATE["policy"][req["agent"]]
+                STATE["policy"][req["agent"]] = [x for x in pol if x != req["scope"]]
+                if self.path == "/restore-scope":
+                    STATE["policy"][req["agent"]].append(req["scope"])
+            elif self.path == "/scope-check":
+                STATE["scope_check"] = req["mode"]
+            elif self.path == "/hand-out-keys":     # after a rotation: give every agent a key that still works
+                path = os.path.join(OUT, "state", "issued_keys.json")
+                with open(path) as f:
+                    issued = json.load(f)
+                for a in issued:
+                    live = [k for k, v in STATE["keys"].items()
+                            if not v["revoked"] and v["principal"] in (a, "support-bot")]
+                    if live:
+                        issued[a] = live[-1]
+                with open(path, "w") as f:
+                    json.dump(issued, f)
         common.append_jsonl(os.path.join(OUT, "admin.jsonl"), {"t": common.now(), "action": self.path, **req})
         data = json.dumps(out).encode()
         self.send_response(200)

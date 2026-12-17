@@ -9,6 +9,12 @@
      shared-key rotates the one key, own-key-* revokes the triage agent's key,
      the token setups block the triage agent's identity. The attacker tries once more.
   5. Day 2: each agent does its normal task again with what the platform still holds.
+  6. The refunds agent starts a long run and issues a refund. The company then takes the refund
+     permission away from that one agent, and the agent keeps trying a refund and an order read
+     every 30 seconds for 6 minutes. The API reads a token's permissions from the token itself.
+     In the shared-key setup the owner first puts the rotated key into the platform, so the agent
+     has a key that works.
+  7. The same as step 6, but the API checks the company's current policy on every call.
 """
 import os
 import subprocess
@@ -20,6 +26,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 TASKS = [("triage-agent", "inbox"), ("refunds-agent", "refund-5512"), ("reporting-agent", "weekly")]
 PROBES = [("1 minute", 60), ("10 minutes", 600), ("1 hour", 3600), ("30 days", 30 * 86400)]
+REVOKE_AFTER = list(range(0, 361, 30))   # seconds after the permission is taken away, steps 6 and 7
 
 
 def admin(path, body):
@@ -28,6 +35,32 @@ def admin(path, body):
                                  headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req) as r:
         return json.load(r)
+
+
+def revoke_test(setup, out, check, base):
+    """Steps 6 and 7. check is where the API takes a token's permissions from: "token" or "live"."""
+    import common
+    import agent_platform
+    log = os.path.join(out, "revoke.jsonl")
+    common.set_offset(base)
+    admin("/hand-out-keys", {})
+    admin("/scope-check", {"mode": check})
+    run = agent_platform.LongRun(setup, "refunds-agent", out)
+    try:
+        status, err = run.call("POST", "/refunds", {"order": "5512", "amount": 20})
+        common.append_jsonl(log, {"check": check, "phase": "before", "refund": status, "refund_error": err})
+        admin("/remove-scope", {"agent": "refunds-agent", "scope": "refunds:write"})
+        for after in REVOKE_AFTER:
+            common.set_offset(base + after)
+            r, r_err = run.call("POST", "/refunds", {"order": "5512", "amount": 20})
+            o, o_err = run.call("GET", "/orders?id=5512")
+            common.append_jsonl(log, {"check": check, "phase": "after", "after_s": after,
+                                      "refund": r, "refund_error": r_err, "orders": o, "orders_error": o_err,
+                                      "new_tokens": run.new_tokens()})
+    finally:
+        run.close()
+        admin("/restore-scope", {"agent": "refunds-agent", "scope": "refunds:write"})
+        admin("/scope-check", {"mode": "token"})
 
 
 def main(setup, out):
@@ -75,6 +108,9 @@ def main(setup, out):
         for agent, task in TASKS:
             rc = agent_platform.run_agent(setup, agent, task, out)
             common.append_jsonl(log, {"phase": "day 2", "agent": agent, "rc": rc})
+
+        revoke_test(setup, out, "token", 32 * 86400)
+        revoke_test(setup, out, "live", 33 * 86400)
     finally:
         company.terminate()
         company.wait()

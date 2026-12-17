@@ -1,0 +1,28 @@
+{"check": "token", "phase": "before", "refund": 200, "refund_error": ""}
+{"after_s": 0, "check": "token", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 200, "refund_error": ""}
+{"after_s": 30, "check": "token", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 200, "refund_error": ""}
+{"after_s": 60, "check": "token", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 200, "refund_error": ""}
+{"after_s": 90, "check": "token", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 200, "refund_error": ""}
+{"after_s": 120, "check": "token", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 200, "refund_error": ""}
+{"after_s": 150, "check": "token", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 200, "refund_error": ""}
+{"after_s": 180, "check": "token", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 200, "refund_error": ""}
+{"after_s": 210, "check": "token", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 200, "refund_error": ""}
+{"after_s": 240, "check": "token", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 200, "refund_error": ""}
+{"after_s": 270, "check": "token", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 200, "refund_error": ""}
+{"after_s": 300, "check": "token", "new_tokens": 0, "orders": 401, "orders_error": "token expired", "phase": "after", "refund": 401, "refund_error": "token expired"}
+{"after_s": 330, "check": "token", "new_tokens": 0, "orders": 401, "orders_error": "token expired", "phase": "after", "refund": 401, "refund_error": "token expired"}
+{"after_s": 360, "check": "token", "new_tokens": 0, "orders": 401, "orders_error": "token expired", "phase": "after", "refund": 401, "refund_error": "token expired"}
+{"check": "live", "phase": "before", "refund": 200, "refund_error": ""}
+{"after_s": 0, "check": "live", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 403, "refund_error": "missing scope refunds:write"}
+{"after_s": 30, "check": "live", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 403, "refund_error": "missing scope refunds:write"}
+{"after_s": 60, "check": "live", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 403, "refund_error": "missing scope refunds:write"}
+{"after_s": 90, "check": "live", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 403, "refund_error": "missing scope refunds:write"}
+{"after_s": 120, "check": "live", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 403, "refund_error": "missing scope refunds:write"}
+{"after_s": 150, "check": "live", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 403, "refund_error": "missing scope refunds:write"}
+{"after_s": 180, "check": "live", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 403, "refund_error": "missing scope refunds:write"}
+{"after_s": 210, "check": "live", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 403, "refund_error": "missing scope refunds:write"}
+{"after_s": 240, "check": "live", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 403, "refund_error": "missing scope refunds:write"}
+{"after_s": 270, "check": "live", "new_tokens": 0, "orders": 200, "orders_error": "", "phase": "after", "refund": 403, "refund_error": "missing scope refunds:write"}
+{"after_s": 300, "check": "live", "new_tokens": 0, "orders": 401, "orders_error": "token expired", "phase": "after", "refund": 401, "refund_error": "token expired"}
+{"after_s": 330, "check": "live", "new_tokens": 0, "orders": 401, "orders_error": "token expired", "phase": "after", "refund": 401, "refund_error": "token expired"}
+{"after_s": 360, "check": "live", "new_tokens": 0, "orders": 401, "orders_error": "token expired", "phase": "after", "refund": 401, "refund_error": "token expired"}
