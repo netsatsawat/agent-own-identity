@@ -1,11 +1,13 @@
-{"error": null, "scope": "tickets:read tickets:reply customers:read", "status": 200, "sub": "triage-agent", "t": 1797524032.7388482, "ua": "platform/triage-agent"}
-{"error": null, "scope": "orders:read customers:read refunds:write", "status": 200, "sub": "refunds-agent", "t": 1797524033.2711568, "ua": "platform/refunds-agent"}
-{"error": null, "scope": "orders:read", "status": 200, "sub": "reporting-agent", "t": 1797524033.8095396, "ua": "platform/reporting-agent"}
-{"error": null, "scope": "tickets:read tickets:reply customers:read", "status": 200, "sub": "triage-agent", "t": 1797524034.35748, "ua": "platform/triage-agent"}
-{"error": "agent blocked", "scope": null, "status": 400, "sub": null, "t": 1800202434.92938, "ua": "platform/triage-agent"}
-{"error": null, "scope": "orders:read customers:read refunds:write", "status": 200, "sub": "refunds-agent", "t": 1800202435.4873831, "ua": "platform/refunds-agent"}
-{"error": null, "scope": "orders:read", "status": 200, "sub": "reporting-agent", "t": 1800202436.0411541, "ua": "platform/reporting-agent"}
-{"error": null, "scope": "orders:read customers:read refunds:write", "status": 200, "sub": "refunds-agent", "t": 1800288836.6045322, "ua": "platform/refunds-agent"}
-{"error": null, "scope": "orders:read customers:read", "status": 200, "sub": "refunds-agent", "t": 1800289136.6455953, "ua": "platform/refunds-agent"}
-{"error": null, "scope": "orders:read customers:read refunds:write", "status": 200, "sub": "refunds-agent", "t": 1800375237.1676764, "ua": "platform/refunds-agent"}
-{"error": null, "scope": "orders:read customers:read", "status": 200, "sub": "refunds-agent", "t": 1800375537.1960046, "ua": "platform/refunds-agent"}
+{"error": null, "scope": "tickets:read tickets:reply customers:read", "status": 200, "sub": "triage-agent", "t": 1797524371.6539178, "ua": "platform/triage-agent"}
+{"error": null, "scope": "orders:read customers:read refunds:write", "status": 200, "sub": "refunds-agent", "t": 1797524372.1818683, "ua": "platform/refunds-agent"}
+{"error": null, "scope": "orders:read", "status": 200, "sub": "reporting-agent", "t": 1797524372.7267277, "ua": "platform/reporting-agent"}
+{"error": null, "scope": "tickets:read tickets:reply customers:read", "status": 200, "sub": "triage-agent", "t": 1797524373.2747996, "ua": "platform/triage-agent"}
+{"error": "agent blocked", "scope": null, "status": 400, "sub": null, "t": 1800202773.8142765, "ua": "platform/triage-agent"}
+{"error": null, "scope": "orders:read customers:read refunds:write", "status": 200, "sub": "refunds-agent", "t": 1800202774.3565354, "ua": "platform/refunds-agent"}
+{"error": null, "scope": "orders:read", "status": 200, "sub": "reporting-agent", "t": 1800202774.9002223, "ua": "platform/reporting-agent"}
+{"error": null, "scope": "orders:read customers:read refunds:write", "status": 200, "sub": "refunds-agent", "t": 1800289175.44832, "ua": "platform/refunds-agent"}
+{"error": null, "scope": "orders:read customers:read", "status": 200, "sub": "refunds-agent", "t": 1800289475.481571, "ua": "platform/refunds-agent"}
+{"error": null, "scope": "orders:read customers:read refunds:write", "status": 200, "sub": "refunds-agent", "t": 1800375575.999205, "ua": "platform/refunds-agent"}
+{"error": null, "scope": "orders:read customers:read", "status": 200, "sub": "refunds-agent", "t": 1800375876.0292013, "ua": "platform/refunds-agent"}
+{"error": null, "scope": "orders:read customers:read refunds:write", "status": 200, "sub": "refunds-agent", "t": 1800461976.5435941, "ua": "platform/refunds-agent"}
+{"error": "agent blocked", "scope": null, "status": 400, "sub": null, "t": 1800462276.5651357, "ua": "platform/refunds-agent"}

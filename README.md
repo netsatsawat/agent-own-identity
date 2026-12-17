@@ -45,12 +45,12 @@ limits what a stolen credential can do. It doesn't stop an agent from misusing a
 
 ## Taking one permission away in the middle of a run
 
-Blocking an agent stopped it on its next call in every setup. Sometimes an owner wants to take away just one
-permission, say refunds, and leave the rest of the agent's work running. To test that, the refunds agent starts
-a run and issues a refund. The company then takes the refund permission away from that one agent, and the agent
-keeps trying a refund and an order read every 30 seconds for 6 minutes on the test's clock. Each setup runs this
-twice: once with the API reading a token's permissions from the token, and once with the API checking the
-company's current policy on every call.
+Sometimes an owner wants to take away just one permission, say refunds, and leave the rest of the agent's work
+running. To test that, the refunds agent starts a run and issues a refund. The company then takes the refund
+permission away from that one agent, and the agent keeps trying a refund and an order read every 30 seconds for
+6 minutes on the test's clock. Each setup runs this twice: once with the API reading a token's permissions from
+the token, and once with the API checking the company's current policy on every call. A third run cuts the
+whole agent off instead, the way its setup allows.
 
 | Setup | First refused refund, permissions read from the token | First refused refund, policy checked on every call |
 |---|---|---|
@@ -68,6 +68,8 @@ company's current policy on every call.
   environment, nothing renewed it, so the whole run stopped when the token expired.
 - When the API also checked the company's policy on every call, the first refund after the change was refused,
   and the agent's order reads kept working in both token setups.
+- Cutting the whole agent off stopped its next call in all 5 setups, even while its token had minutes left. The
+  API checks the blocked list on every call, even when it reads permissions from the token.
 
 ## How the token setups work
 
@@ -96,7 +98,7 @@ make run     # needs Docker: builds the image and reruns all 15 runs
 | [src/agent_platform.py](src/agent_platform.py) | starts each agent with the credential its setup allows, signs the WAG |
 | [src/agent.py](src/agent.py) | the 3 agents, with a script in place of the model |
 | [src/attacker.py](src/attacker.py) | the ticket's author, who tries every credential in the reply |
-| [src/run.py](src/run.py) | one full run: day 1, the hidden note, the attacks, the cut-off, day 2, one permission taken away |
+| [src/run.py](src/run.py) | one full run: day 1, the hidden note, the attacks, the cut-off, day 2, and the mid-run cut-offs |
 | [src/analyze.py](src/analyze.py) | counts the logs in results/raw/ and prints results/analysis.txt |
 
 ## Limits

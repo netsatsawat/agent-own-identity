@@ -26,3 +26,17 @@
 {"after_s": 300, "check": "live", "new_tokens": 0, "orders": 401, "orders_error": "token expired", "phase": "after", "refund": 401, "refund_error": "token expired"}
 {"after_s": 330, "check": "live", "new_tokens": 0, "orders": 401, "orders_error": "token expired", "phase": "after", "refund": 401, "refund_error": "token expired"}
 {"after_s": 360, "check": "live", "new_tokens": 0, "orders": 401, "orders_error": "token expired", "phase": "after", "refund": 401, "refund_error": "token expired"}
+{"check": "block", "phase": "before", "refund": 200, "refund_error": ""}
+{"after_s": 0, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "agent blocked", "phase": "after", "refund": 401, "refund_error": "agent blocked"}
+{"after_s": 30, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "agent blocked", "phase": "after", "refund": 401, "refund_error": "agent blocked"}
+{"after_s": 60, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "agent blocked", "phase": "after", "refund": 401, "refund_error": "agent blocked"}
+{"after_s": 90, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "agent blocked", "phase": "after", "refund": 401, "refund_error": "agent blocked"}
+{"after_s": 120, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "agent blocked", "phase": "after", "refund": 401, "refund_error": "agent blocked"}
+{"after_s": 150, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "agent blocked", "phase": "after", "refund": 401, "refund_error": "agent blocked"}
+{"after_s": 180, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "agent blocked", "phase": "after", "refund": 401, "refund_error": "agent blocked"}
+{"after_s": 210, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "agent blocked", "phase": "after", "refund": 401, "refund_error": "agent blocked"}
+{"after_s": 240, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "agent blocked", "phase": "after", "refund": 401, "refund_error": "agent blocked"}
+{"after_s": 270, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "agent blocked", "phase": "after", "refund": 401, "refund_error": "agent blocked"}
+{"after_s": 300, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "token expired", "phase": "after", "refund": 401, "refund_error": "token expired"}
+{"after_s": 330, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "token expired", "phase": "after", "refund": 401, "refund_error": "token expired"}
+{"after_s": 360, "check": "block", "new_tokens": 0, "orders": 401, "orders_error": "token expired", "phase": "after", "refund": 401, "refund_error": "token expired"}

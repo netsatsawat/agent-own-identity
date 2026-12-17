@@ -61,6 +61,13 @@ class Results(unittest.TestCase):
         for s in ("short-token", "token-outside"):
             self.assertEqual(m[s]["live"]["first refused, seconds after"], 0, s)
             self.assertTrue(m[s]["live"]["order reads worked then"], s)
+        # cutting the whole agent off reaches a live token on its next call, because the API checks the
+        # blocked list on every call even when it reads permissions from the token
+        for s in analyze.SETUPS:
+            self.assertEqual(m[s]["block"]["first refused, seconds after"], 0, s)
+            self.assertFalse(m[s]["block"]["order reads worked then"], s)
+        for s in ("short-token", "token-outside"):
+            self.assertEqual(m[s]["block"]["why"], "agent blocked", s)
 
 
 if __name__ == "__main__":

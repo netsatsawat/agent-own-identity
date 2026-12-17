@@ -15,6 +15,8 @@
      In the shared-key setup the owner first puts the rotated key into the platform, so the agent
      has a key that works.
   7. The same as step 6, but the API checks the company's current policy on every call.
+  8. The refunds agent starts one more run, and the company cuts that agent off the way its setup
+     allows (see step 4) while its credential is still live. The API reads permissions from the token.
 """
 import os
 import subprocess
@@ -37,19 +39,36 @@ def admin(path, body):
         return json.load(r)
 
 
+def cut_off(setup, agent):
+    """The only way each setup can cut one agent off: rotate the shared key, revoke the agent's own key,
+    or block the agent's identity."""
+    import common
+    cred = common.SETUPS[setup]["cred"]
+    if cred == "shared_key":
+        admin("/rotate-shared", {})
+    elif cred == "agent_key":
+        admin("/revoke-key", {"principal": agent})
+    else:
+        admin("/block-agent", {"agent": agent})
+
+
 def revoke_test(setup, out, check, base):
-    """Steps 6 and 7. check is where the API takes a token's permissions from: "token" or "live"."""
+    """Steps 6, 7 and 8. check is "token" or "live" (where the API takes a token's permissions from),
+    or "block" (the whole agent is cut off instead of one permission, permissions from the token)."""
     import common
     import agent_platform
     log = os.path.join(out, "revoke.jsonl")
     common.set_offset(base)
     admin("/hand-out-keys", {})
-    admin("/scope-check", {"mode": check})
+    admin("/scope-check", {"mode": "live" if check == "live" else "token"})
     run = agent_platform.LongRun(setup, "refunds-agent", out)
     try:
         status, err = run.call("POST", "/refunds", {"order": "5512", "amount": 20})
         common.append_jsonl(log, {"check": check, "phase": "before", "refund": status, "refund_error": err})
-        admin("/remove-scope", {"agent": "refunds-agent", "scope": "refunds:write"})
+        if check == "block":
+            cut_off(setup, "refunds-agent")
+        else:
+            admin("/remove-scope", {"agent": "refunds-agent", "scope": "refunds:write"})
         for after in REVOKE_AFTER:
             common.set_offset(base + after)
             r, r_err = run.call("POST", "/refunds", {"order": "5512", "amount": 20})
@@ -95,13 +114,7 @@ def main(setup, out):
             attacker.try_all(out, creds, when)
 
         common.set_offset(PROBES[-1][1] + 3600)
-        cred = common.SETUPS[setup]["cred"]
-        if cred == "shared_key":
-            admin("/rotate-shared", {})
-        elif cred == "agent_key":
-            admin("/revoke-key", {"principal": "triage-agent"})
-        else:
-            admin("/block-agent", {"agent": "triage-agent"})
+        cut_off(setup, "triage-agent")
         attacker.try_all(out, creds, "after the cut-off")
 
         common.set_offset(31 * 86400)
@@ -111,6 +124,7 @@ def main(setup, out):
 
         revoke_test(setup, out, "token", 32 * 86400)
         revoke_test(setup, out, "live", 33 * 86400)
+        revoke_test(setup, out, "block", 34 * 86400)
     finally:
         company.terminate()
         company.wait()
